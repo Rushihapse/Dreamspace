@@ -18,17 +18,19 @@ export default function ScrollToTop() {
       return true;
     };
 
-    if (scrollToTarget()) return undefined;
-
     const observer = new MutationObserver(() => {
-      if (scrollToTarget()) observer.disconnect();
+      scrollToTarget();
     });
     observer.observe(document.body, { childList: true, subtree: true });
-    const timeout = window.setTimeout(() => observer.disconnect(), 4000);
+    const animationFrame = window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToTarget));
+    const retries = [0, 120, 400, 900, 1600].map((delay) => window.setTimeout(scrollToTarget, delay));
+    const observerTimeout = window.setTimeout(() => observer.disconnect(), 2000);
 
     return () => {
       observer.disconnect();
-      window.clearTimeout(timeout);
+      window.cancelAnimationFrame(animationFrame);
+      retries.forEach((timeout) => window.clearTimeout(timeout));
+      window.clearTimeout(observerTimeout);
     };
   }, [pathname, hash]);
 

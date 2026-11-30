@@ -68,6 +68,20 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), contactApiPlugin(env)],
-    server: { host: '127.0.0.1' }
+    server: { host: '127.0.0.1' },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return undefined;
+            if (id.includes('framer-motion')) return 'vendor-motion';
+            if (id.includes('i18next') || id.includes('react-i18next')) return 'vendor-i18n';
+            if (id.includes('lucide-react')) return 'vendor-icons';
+            if (id.includes('react') || id.includes('react-router')) return 'vendor-react';
+            return 'vendor';
+          }
+        }
+      }
+    }
   };
 });
