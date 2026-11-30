@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import CTASection from '../components/CTASection';
 import ImageReveal from '../components/ImageReveal';
@@ -45,6 +46,7 @@ export default function About() {
             name: company.founder,
             jobTitle: company.founderTitle,
             image: `${SITE_URL}${company.founderProfile.image}`,
+            url: `${SITE_URL}/about#${company.founderProfile.slug}`,
             worksFor: { '@id': `${SITE_URL}/#organization` }
           },
           {
@@ -53,6 +55,7 @@ export default function About() {
             name: company.coFounder.name,
             jobTitle: company.coFounder.title,
             image: `${SITE_URL}${company.coFounder.image}`,
+            url: `${SITE_URL}/about#${company.coFounder.slug}`,
             worksFor: { '@id': `${SITE_URL}/#organization` }
           },
           breadcrumbJsonLd
@@ -135,7 +138,7 @@ export default function About() {
 
 function LeadershipProfile({ label, profile }) {
   return (
-    <article className="border border-dark/12 bg-white p-6 shadow-[0_16px_50px_rgba(17,17,17,0.05)] sm:p-8 lg:p-10">
+    <article id={profile.slug} aria-labelledby={`${profile.slug}-name`} className="scroll-mt-28 border border-dark/12 bg-white p-6 shadow-[0_16px_50px_rgba(17,17,17,0.05)] transition-colors target:border-gold/60 sm:p-8 lg:p-10">
       <div className="grid gap-9 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
         <div className="lg:border-r lg:border-dark/10 lg:pr-10">
           <div className="relative mb-7 aspect-square overflow-hidden border border-dark/12 bg-dark">
@@ -157,8 +160,13 @@ function LeadershipProfile({ label, profile }) {
             )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent" />
           </div>
-          <p className="eyebrow">{label}</p>
-          <h3 className="serif-heading mt-3 text-4xl font-semibold sm:text-5xl">{profile.name}</h3>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="eyebrow">{label}</p>
+            <a href={`/about#${profile.slug}`} className="focus-ring inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-gold" aria-label={`Open shareable profile link for ${profile.name}`}>
+              <Link2 size={16} aria-hidden="true" /> Profile link
+            </a>
+          </div>
+          <h3 id={`${profile.slug}-name`} className="serif-heading mt-3 text-4xl font-semibold sm:text-5xl">{profile.name}</h3>
           <p className="mt-2 text-sm font-bold uppercase leading-6 tracking-[0.16em] text-gold">{profile.title}</p>
           <p className="mt-6 text-base leading-8 text-muted">{profile.introduction}</p>
         </div>

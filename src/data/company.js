@@ -6,6 +6,7 @@ export const company = {
   founder: 'Ashitosh D. Chougule',
   founderTitle: 'Founder & Principal Consultant',
   founderProfile: {
+    slug: 'ashitosh-d-chougule',
     name: 'Ashitosh D. Chougule',
     title: 'Founder & Principal Consultant',
     image: '/images/leadership/ashitosh-d-chougule.jpg',
@@ -26,6 +27,7 @@ export const company = {
       'His approach combines professional clarity, regulatory understanding and practical design judgment so every recommendation supports lasting project and property value.'
   },
   coFounder: {
+    slug: 'rushikesh-a-hapse',
     name: 'Rushikesh A. Hapse',
     title: 'Co-founder & Technical Director',
     image: '/images/leadership/rushikesh-a-hapse.jpg',
