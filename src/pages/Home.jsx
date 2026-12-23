@@ -60,7 +60,7 @@ const localBusinessJsonLd = {
     { '@type': 'City', name: 'Pune' },
     { '@type': 'AdministrativeArea', name: 'Pimpri-Chinchwad' },
     { '@type': 'AdministrativeArea', name: 'Maharashtra' },
-    ...company.authorities.map((authority) => ({ '@type': 'AdministrativeArea', name: authority }))
+    { '@type': 'Place', name: 'Wakad' }
   ],
   sameAs: [company.instagramUrl],
   description: company.mission,
@@ -69,7 +69,7 @@ const localBusinessJsonLd = {
     'Unified Development Control and Promotion Regulations (UDCPR)',
     'Building permissions and development approvals',
     'Residential, commercial and industrial project feasibility',
-    'PMC, PCMC, PMRDA and MIDC approval coordination',
+    'PMC, PCMC, PMRDA, MIDC and MSRDC approval coordination',
     'Commencement and occupancy certification'
   ],
   hasOfferCatalog: {
@@ -123,7 +123,7 @@ const feasibilityFaqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   '@id': `${SITE_URL}/#feasibility-faq`,
-  dateModified: '2026-11-02',
+  dateModified: '2026-12-23',
   mainEntity: feasibilityFaqs.map(({ question, answer }) => ({
     '@type': 'Question',
     name: question,
@@ -146,8 +146,8 @@ export default function Home() {
   return (
     <>
       <SeoTags
-        title="Architecture, Planning & Liaisoning Consultants in Pune | Dreamspace"
-        description="Dreamspace Infrastructure & Liaisoning Pvt Ltd offers architecture, planning approvals, liaisoning, real estate consultancy and property management services in Pune, PCMC, PMC, PMRDA & MIDC. Book a free consultation."
+        title="Architecture, Building Approvals & Liaisoning in Pune | Dreamspace"
+        description="Dreamspace in Wakad, Pune provides architecture, building permission and liaisoning support, land feasibility, real estate advisory and property management across Maharashtra."
         path="/"
         keywords={homeSeoKeywords}
         jsonLd={[localBusinessJsonLd, websiteJsonLd, feasibilityApplicationJsonLd, feasibilityFaqJsonLd]}

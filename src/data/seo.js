@@ -7,7 +7,12 @@ export const coreSeoKeywords = [
   'PMC building permission',
   'PCMC building permission',
   'PMRDA development permission',
-  'MIDC approvals'
+  'MIDC approvals',
+  'MSRDC liaisoning Maharashtra',
+  'architecture and planning consultants Wakad',
+  'industrial land development consultancy Pune',
+  'property investment consultancy Pune',
+  'land due diligence and feasibility Maharashtra'
 ];
 
 export const feasibilitySeoKeywords = [
@@ -38,6 +43,9 @@ export const blogSeoKeywords = ['architecture insights Pune', 'building permissi
 export const contactSeoKeywords = [...coreSeoKeywords, 'contact architect Pune', 'building permission consultation Pune', 'liaisoning consultant near me', 'property consultation Pune'];
 
 export const feasibilityFaqs = [
+  { question: 'How can investors assess a property development opportunity in Pune?', answer: 'Start with land ownership records, zoning, road access, permissible development, infrastructure availability and the applicable planning authority. Dreamspace provides property advisory and preliminary feasibility support; investors should obtain independent legal and financial due diligence before committing funds.' },
+  { question: 'Can overseas investors consult Dreamspace about property development in Pune?', answer: 'Investors based outside India can contact the Wakad office to discuss a proposed Pune or Maharashtra project, its site information and planning requirements. Eligibility to acquire property and applicable foreign exchange rules should be checked with qualified legal advisers.' },
+  { question: 'How do I identify the correct approval authority for a site in Pune?', answer: 'The authority depends on the exact plot location, jurisdiction and proposed use. PMC, PCMC, PMRDA and MIDC have different responsibilities; MSRDC may be relevant where its infrastructure or notified jurisdiction is involved. Confirm the competent authority before submitting drawings.' },
   {
     question: 'What does a residential plot feasibility check cover?',
     answer:

@@ -20,9 +20,10 @@ export default function ServiceDetail() {
     serviceType: service.title.en,
     name: `${service.title.en} in Pune`,
     description: service.description,
-    areaServed: { '@type': 'City', name: 'Pune' },
+    areaServed: [{ '@type': 'City', name: 'Pune' }, { '@type': 'AdministrativeArea', name: 'Maharashtra' }],
     provider: {
       '@type': 'LocalBusiness',
+      '@id': `${SITE_URL}/#organization`,
       name: 'Dreamspace Infrastructure & Liaisoning Pvt Ltd',
       url: SITE_URL
     },
@@ -44,15 +45,6 @@ export default function ServiceDetail() {
     ]
   };
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: serviceFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: { '@type': 'Answer', text: faq.a }
-    }))
-  };
 
   return (
     <>
@@ -62,7 +54,7 @@ export default function ServiceDetail() {
         path={`/services/${service.slug}`}
         image={service.image}
         keywords={[`${service.title.en} Pune`, `${service.title.en} Maharashtra`, 'Dreamspace services', ...(service.industriesServed || [])]}
-        jsonLd={[serviceJsonLd, breadcrumbJsonLd, faqJsonLd]}
+        jsonLd={[serviceJsonLd, breadcrumbJsonLd]}
       />
       <PageHeader title={service.title[language] || service.title.en} subtitle={service.subtitle} image={service.image} />
       <section className="py-16 sm:py-24">
