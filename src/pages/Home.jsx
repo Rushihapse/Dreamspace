@@ -146,8 +146,8 @@ export default function Home() {
   return (
     <>
       <SeoTags
-        title="Architecture, Building Approvals & Liaisoning in Pune | Dreamspace"
-        description="Dreamspace in Wakad, Pune provides architecture, building permission and liaisoning support, land feasibility, real estate advisory and property management across Maharashtra."
+        title="Architecture, Planning & Liaisoning Consultants in Pune | Dreamspace"
+        description="Based in Wakad, Pune, Dreamspace provides architecture, building approvals, liaisoning, land development and real estate advisory across PCMC, PMRDA and Maharashtra."
         path="/"
         keywords={homeSeoKeywords}
         jsonLd={[localBusinessJsonLd, websiteJsonLd, feasibilityApplicationJsonLd, feasibilityFaqJsonLd]}

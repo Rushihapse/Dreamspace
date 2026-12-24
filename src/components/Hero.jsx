@@ -107,8 +107,8 @@ export default function Hero() {
           >
             {company.slogan}
           </motion.p>
-          <h1 className="serif-heading text-5xl font-semibold leading-[0.98] sm:text-7xl lg:text-8xl">
-            <AnimatedText>{t('home.hero.title1')}</AnimatedText>
+          <h1 className="serif-heading text-3xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+            <AnimatedText>{t('home.hero.title1')}</AnimatedText>{' '}
             <AnimatedText>{t('home.hero.title2')}</AnimatedText>
           </h1>
           <motion.p

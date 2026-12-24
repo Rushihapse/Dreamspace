@@ -63,11 +63,13 @@ const contactApiPlugin = (env) => ({
   }
 });
 
+import seoBuild from './seo-build.js';
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    plugins: [react(), contactApiPlugin(env)],
+    plugins: [react(), contactApiPlugin(env), seoBuild()],
     server: { host: '127.0.0.1' },
     build: {
       rollupOptions: {

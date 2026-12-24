@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { Building2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +38,8 @@ const breadcrumbJsonLd = {
 
 export default function Contact() {
   const { t } = useTranslation();
+  const [params] = useSearchParams();
+  const selected = services.find(item => item.slug === params.get('service'))?.title.en || '';
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
   const [showThankYou, setShowThankYou] = useState(false);
@@ -73,6 +76,7 @@ export default function Contact() {
       }
 
       setStatus('success');
+      if (result.ok && result.id) window.gtag?.('event', 'generate_lead', { service: payload.service });
       setMessage('');
       setShowThankYou(true);
       form.reset();
@@ -106,7 +110,8 @@ export default function Contact() {
               <Field label="Email" name="email" type="email" autoComplete="email" maxLength={CONTACT_LIMITS.email} />
               <label className="grid min-w-0 gap-2 text-sm font-semibold">
                 Service Interest
-                <select name="service" required className="focus-ring w-full min-w-0 border border-dark/15 bg-bg px-4 py-4 text-sm">
+                <select key={selected} defaultValue={selected} name="service" required className="focus-ring w-full min-w-0 border border-dark/15 bg-bg px-4 py-4 text-sm">
+                  <option value="" disabled>Select a service</option>
                   {services.map((service) => (
                     <option key={service.slug} value={service.title.en}>{service.title.en}</option>
                   ))}

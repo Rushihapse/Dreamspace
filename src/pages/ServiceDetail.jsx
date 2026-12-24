@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import PageHeader from '../components/PageHeader';
 import CTASection from '../components/CTASection';
 import SeoTags, { SITE_URL } from '../components/SeoTags';
-import { serviceFaqs, services } from '../data/services';
+import { services } from '../data/services';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -13,6 +13,12 @@ export default function ServiceDetail() {
   const language = i18n.language || 'en';
 
   if (!service) return <Navigate to="/services" replace />;
+
+  const enquiry = '/contact?service=' + service.slug;
+  const serviceFaqs = [
+    { q: service.question, a: service.answer },
+    { q: 'What should I bring to the first discussion?', a: 'Share the site location and your objectives. Useful starting material includes ' + service.documents.join(', ') + '.' }
+  ];
 
   const serviceJsonLd = {
     '@context': 'https://schema.org',
@@ -74,13 +80,13 @@ export default function ServiceDetail() {
               <p className="eyebrow">Overview</p>
               <p className="mt-4 text-xl leading-10 text-muted">{service.description}</p>
             </div>
-            <DetailList title="What we provide" items={service.what} />
+            <DetailList enquiry={enquiry} title="What we provide" items={service.what} />
             <DetailList title="Our process" items={service.scope} numbered />
             {service.industriesServed?.length > 0 && <DetailList title="Industries We Serve" items={service.industriesServed} />}
             {service.documents?.length > 0 && <DetailList title="Required documents" items={service.documents} />}
             <DetailList title="Benefits" items={service.benefits} />
             <div>
-              <p className="eyebrow">FAQ</p>
+              <h2 className="eyebrow">Frequently asked questions</h2>
               <div className="mt-5 grid gap-4">
                 {serviceFaqs.map((faq) => (
                   <details key={faq.q} className="group border border-dark/12 bg-white p-6">
@@ -93,15 +99,23 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
-      <CTASection title={`Need support with ${service.title.en}?`} />
+      <nav aria-label="Related services" className="container-page pb-12">
+        <h2 className="serif-heading text-3xl">Related services</h2>
+        <div className="mt-5 flex flex-wrap gap-6">
+          {services.filter(item => item !== service && item.groupKey === service.groupKey).map(item => (
+            <Link key={item.slug} className="focus-ring underline underline-offset-4" to={`/services/${item.slug}`}>{item.title.en}</Link>
+          ))}
+        </div>
+      </nav>
+      <CTASection to={enquiry} title={`Need support with ${service.title.en}?`} />
     </>
   );
 }
 
-function DetailList({ title, items, numbered = false }) {
+function DetailList({ enquiry, title, items, numbered = false }) {
   return (
     <div>
-      <p className="eyebrow">{title}</p>
+      <h2 className="eyebrow">{title}</h2>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {items.map((item, index) => (
           <div key={item} className="flex gap-3 border border-dark/12 bg-white p-5">
@@ -113,7 +127,7 @@ function DetailList({ title, items, numbered = false }) {
         ))}
       </div>
       {!numbered && title === 'What we provide' && (
-        <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold">
+        <Link to={enquiry} className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold">
           Discuss this service <ArrowUpRight size={16} />
         </Link>
       )}

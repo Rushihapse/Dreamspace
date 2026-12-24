@@ -3,6 +3,8 @@
 export const services = [
   {
     "slug": "architecture-design-services",
+    "question": "How does a design brief become a plan?",
+    "answer": "We compare room sizes, circulation and daylight against the site dimensions before developing detailed drawings.",
     "category": "Design",
     "groupKey": "architecture",
     "division": "Architecture & Design",
@@ -50,6 +52,8 @@ export const services = [
   },
   {
     "slug": "planning-regulatory-approvals",
+    "question": "How do I start a building approval enquiry in Pune?",
+    "answer": "Share the plot location and survey number so the team can identify the planning authority and check which drawings and records to prepare.",
     "category": "Planning",
     "groupKey": "planning-approvals",
     "division": "Planning & Regulatory Approvals",
@@ -97,6 +101,8 @@ export const services = [
   },
   {
     "slug": "liaisoning-compliance-services",
+    "question": "What does a liaisoning consultant do?",
+    "answer": "A consultant coordinates submissions, tracks authority comments and helps the project team respond with revised documents.",
     "category": "Liaisoning",
     "groupKey": "planning-approvals",
     "division": "Liaisoning & Compliance",
@@ -144,6 +150,8 @@ export const services = [
   },
   {
     "slug": "real-estate-property-consultancy",
+    "question": "What should I compare before shortlisting a property?",
+    "answer": "Compare access, permitted use, asking price and the work needed to make each property suitable for your plans.",
     "category": "Real Estate",
     "groupKey": "real-estate",
     "division": "Property Purchase & Sale",
@@ -191,6 +199,8 @@ export const services = [
   },
   {
     "slug": "rental-leasing-tenant-management",
+    "question": "How can I prepare for a tenant handover?",
+    "answer": "Record meter readings, key counts and the condition of each room in a shared inventory.",
     "category": "Property",
     "groupKey": "real-estate",
     "division": "Rental & Leasing",
@@ -238,6 +248,8 @@ export const services = [
   },
   {
     "slug": "property-management",
+    "question": "How are maintenance requests tracked?",
+    "answer": "A maintenance register can record the issue, assigned contractor, estimate and completion date for each repair.",
     "category": "Property",
     "groupKey": "real-estate",
     "division": "Property Management",
@@ -285,6 +297,8 @@ export const services = [
   },
   {
     "slug": "property-investment-advisory",
+    "question": "What costs should I include when comparing investments?",
+    "answer": "Include acquisition costs, repairs, recurring maintenance and periods without rental income in your comparison.",
     "category": "Investment",
     "groupKey": "real-estate",
     "division": "Investment Advisory",
@@ -332,6 +346,8 @@ export const services = [
   },
   {
     "slug": "land-development-infrastructure-planning",
+    "question": "What comes before a land layout?",
+    "answer": "Map site boundaries, road access, drainage and utility connections to see how much space each layout needs.",
     "category": "Planning",
     "groupKey": "planning-approvals",
     "division": "Land Development",
@@ -380,6 +396,8 @@ export const services = [
   },
   {
     "slug": "project-consultancy-management",
+    "question": "How can I track delays across consultants?",
+    "answer": "Use a shared schedule that identifies the owner of each decision and which tasks depend on it.",
     "category": "Consultation",
     "groupKey": "consultancy",
     "division": "Project Consultancy",
@@ -428,6 +446,8 @@ export const services = [
   },
   {
     "slug": "interior-design-space-planning",
+    "question": "How do I check whether furniture will fit?",
+    "answer": "Compare measured room dimensions with furniture footprints, door swings and clear walking paths.",
     "category": "Design",
     "groupKey": "architecture",
     "division": "Interior Design",
@@ -475,6 +495,8 @@ export const services = [
   },
   {
     "slug": "construction-support-services",
+    "question": "How should I report a site discrepancy?",
+    "answer": "Share the drawing revision, location and a marked photograph so the team can compare site conditions with the design.",
     "category": "Construction",
     "groupKey": "infrastructure",
     "division": "Construction Support",
@@ -522,6 +544,8 @@ export const services = [
   },
   {
     "slug": "digital-design-technology-services",
+    "question": "What makes a 3D visualization useful?",
+    "answer": "Use matching viewpoints to compare materials, lighting and layout options before selecting a design.",
     "category": "Digital",
     "groupKey": "architecture",
     "division": "Digital Design",
@@ -569,6 +593,8 @@ export const services = [
   },
   {
     "slug": "consultancy-advisory-services",
+    "question": "Can I request a review of an existing proposal?",
+    "answer": "Share the latest proposal and the decision you need to make so the review can focus on specific risks and alternatives.",
     "category": "Consultation",
     "groupKey": "consultancy",
     "division": "Consultancy",
@@ -616,6 +642,8 @@ export const services = [
   },
   {
     "slug": "future-development-expansion",
+    "question": "How can a site accommodate future expansion?",
+    "answer": "Compare the initial phase with later space needs, including access, utility capacity and space for construction.",
     "category": "Infrastructure",
     "groupKey": "infrastructure",
     "division": "Future Expansion",
@@ -671,21 +699,3 @@ export const serviceGroups = [
   { key: 'consultancy', label: 'Consultancy' }
 ];
 
-export const serviceFaqs = [
-  {
-    q: 'When should I contact Dreamspace?',
-    a: 'The best time is before purchase decisions, design finalization, approval submissions, leasing commitments or construction execution. Early guidance prevents costly rework.'
-  },
-  {
-    q: 'Can Dreamspace handle both design and permissions?',
-    a: 'Yes. Dreamspace connects design, planning, liaisoning, documentation and advisory support so decisions stay coordinated.'
-  },
-  {
-    q: 'Do you support real estate and property management work too?',
-    a: 'Yes. The company objects include property advisory, purchase and sale assistance, leasing, tenant management, property management and investment advisory.'
-  },
-  {
-    q: 'Are documents required before consultation?',
-    a: 'Basic documents and site details help us advise accurately, but we can also guide you on what to collect first.'
-  }
-];
